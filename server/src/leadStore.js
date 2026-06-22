@@ -1,7 +1,11 @@
 const fs = require("fs/promises");
 const path = require("path");
 
-const DATA_FILE = path.join(__dirname, "data", "leads.json");
+const DATA_FILE = path.join(
+  __dirname,
+  "data",
+  process.env.NODE_ENV === "test" ? "leads.test.json" : "leads.json",
+);
 
 async function ensureDataFile() {
   try {
