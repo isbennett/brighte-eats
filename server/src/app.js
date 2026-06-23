@@ -2,7 +2,7 @@ const express = require("express");
 const cors = require("cors");
 const { randomUUID } = require("crypto");
 const { getLeads, saveLead } = require("./leadStore");
-const { validateLead, VALID_SERVICES } = require("./validation");
+const { validateLead } = require("./validation");
 
 const app = express();
 
@@ -11,10 +11,6 @@ app.use(express.json());
 
 app.get("/api/health", (req, res) => {
   res.json({ status: "ok" });
-});
-
-app.get("/api/services", (req, res) => {
-  res.json({ services: VALID_SERVICES });
 });
 
 app.get("/api/leads", async (req, res, next) => {
@@ -38,7 +34,7 @@ app.post("/api/leads", async (req, res, next) => {
 
     if (!result.isValid) {
       return res.status(400).json({
-        message: "Lead validation failed.",
+        message: "Please check the highlighted fields and try again.",
         errors: result.errors,
       });
     }
